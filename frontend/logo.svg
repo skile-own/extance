@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 177 128">
-  <path fill="#f1f1f3" d="M43 41 60 25h73l-17 16H43Z"/>
-  <path fill="#f1f1f3" d="M43 56h83l-16 16H59v15h74l-16 16H43V56Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+  <!-- левая нога A -->
+  <path fill="#f1f1f3" d="M30 112h22l24-74h-22z"/>
+  <!-- правая нога A (срезанная вершина) -->
+  <path fill="#f1f1f3" d="M130 112h-22l-24-74h22z"/>
+  <!-- перекладина -->
+  <path fill="#f1f1f3" d="M52 62h56v22h-56z"/>
 </svg>

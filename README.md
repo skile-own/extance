@@ -1,4 +1,4 @@
-# Extance
+# Apyra
 
 OpenAI-совместимый API-прокси к нейросетям (GPT-5.6, Claude Opus, Kimi, Qwen, GLM) с балансами юзеров, пополнением через CryptoBot и маршрутизацией по нескольким upstream-провайдерам с фолбэком.
 
@@ -38,7 +38,7 @@ routers/
   api.py              — /v1/models, /v1/chat/completions (+ SSE streaming)
   account.py          — регистрация, ключи, баланс, инвойсы
   admin.py            — админка (юзеры, тест провайдеров, цены)
-static/, templates/   — фронт Extance
+static/, templates/   — фронт Apyra
 ```
 
 ## API

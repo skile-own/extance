@@ -1,4 +1,4 @@
-// ======== EXTANCE: кабинет ========
+// ======== APYRA: кабинет ========
 let invPoll = null;
 let newKeyValue = "";
 

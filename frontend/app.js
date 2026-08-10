@@ -1,6 +1,6 @@
 // ======== НАСТРОЙКА ========
 // Домен бэкенда (VPS). Сейчас пусто — ссылки ведут на относительные пути.
-// Пример: const APP_URL = "https://api.extance.ru";
+// Пример: const APP_URL = "https://api.apyra.ru";
 const APP_URL = "";
 
 // ======== МОДЕЛИ (синхронизируй с config.json бэкенда) ========
@@ -38,7 +38,7 @@ const MODELS = [
         <span class="m-p"><b>$${m.in.toFixed(2)}</b><i>вход / 1M</i></span>
         <span class="m-p"><b>$${m.out.toFixed(2)}</b><i>выход / 1M</i></span>
       </div>
-      <div class="m-note">via <b>EXTANCE</b> · /v1</div>
+      <div class="m-note">via <b>APYRA</b> · /v1</div>
     </div>`).join("");
 })();
 
@@ -46,7 +46,7 @@ const MODELS = [
 const lines = [
   { type: "aq", text: "$ python /tmp/chat.py" },
   { type: "aq", text: "model: gpt-5.6 · tokens: 182 · stream: true" },
-  { type: "ar", text: "Extance отвечает быстрее, чем ты читаешь это." },
+  { type: "ar", text: "Apyra отвечает быстрее, чем ты читаешь это." },
   { type: "ar", text: "Один ключ — GPT, Opus, Kimi, Qwen, GLM." },
   { type: "ar", text: "Баланс тает только по факту токенов." },
   { type: "aq", text: "cost: $0.0000 · остаток: $9.99" },
@@ -88,7 +88,7 @@ setTimeout(typeLine, 700);
 // ======== КОПИРОВАНИЕ КОДА ========
 async function copyCode() {
   const code = document.getElementById("codeBlock");
-  const text = code.textContent.replace(/APP_URL/g, APP_URL || "https://api.extance.example").trim();
+  const text = code.textContent.replace(/APP_URL/g, APP_URL || "https://api.apyra.example").trim();
   try {
     await navigator.clipboard.writeText(text);
     const btn = document.querySelector(".code-panel .copy-btn");

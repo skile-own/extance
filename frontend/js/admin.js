@@ -1,4 +1,4 @@
-// ======== EXTANCE: админка ========
+// ======== APYRA: админка ========
 
 async function loadStats() {
   try {

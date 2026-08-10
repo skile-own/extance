@@ -1,6 +1,6 @@
-// ======== EXTANCE: общее ядро ========
+// ======== APYRA: общее ядро ========
 // APP_URL — домен бэкенда (VPS). Пусто = тот же хост (локальная разработка).
-// Пример: const APP_URL = "https://api.extance.ru";
+// Пример: const APP_URL = "https://api.apyra.ru";
 const APP_URL = "";
 
 function toast(msg, ok = false) {
