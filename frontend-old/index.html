@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extance — API к нейросетям от $0.04/1M токенов</title>
+  <meta name="description" content="GPT-5.6, Claude Opus, Kimi, Qwen, GLM через единый OpenAI-совместимый API. Оплата в крипте, от $0.04 за 1M токенов, без подписок и VPN.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 128'><path fill='%23f1f1f3' d='M43 41 60 25h73l-17 16H43Z'/><path fill='%23f1f1f3' d='M43 56h83l-16 16H59v15h74l-16 16H43V56Z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="Extance">EXTANCE</a>
+    <div class="nav-links">
+      <a href="#models" class="link hide-m">Модели</a>
+      <a href="#use" class="link hide-m">Возможности</a>
+      <a href="#faq" class="link hide-m">FAQ</a>
+      <a href="APP_URL/login" class="btn btn-sm btn-ghost" id="loginBtn">Войти</a>
+      <a href="APP_URL/register" class="btn btn-sm btn-primary" id="startBtn">Начать</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="tag anim-in">one key · every model · no subscription</div>
+    <h1 class="anim-in d1">Нейросети по цене <span class="red">токенов</span>.<br>От $0.04 за миллион.</h1>
+    <p class="anim-in d2">GPT-5.6, Claude Opus, Kimi, Qwen, GLM — один OpenAI-совместимый ключ для всего. Платишь только за использованные токены. Пополнение в крипте за 30 секунд.</p>
+    <div class="cta anim-in d3">
+      <a href="APP_URL/register" class="btn btn-primary btn-lg" id="heroStart">Создать аккаунт <span class="btn-note">без карты</span></a>
+      <a href="#code" class="btn btn-ghost btn-lg">Посмотреть код</a>
+    </div>
+    <div class="hero-stats anim-in d3">
+      <div class="hs"><b>7</b><span>моделей</span></div>
+      <div class="hs"><b>$0.04</b><span>за 1M токенов</span></div>
+      <div class="hs"><b>30с</b><span>до первого запроса</span></div>
+      <div class="hs"><b>100%</b><span>OpenAI-совместимо</span></div>
+    </div>
+
+    <!-- живая консоль: печатается, потом стоп на полной + курсор -->
+    <div class="console anim-in d3">
+      <div class="bar">
+        <span class="c r"></span><span class="c g"></span><span class="c y"></span>
+        <span class="t">extance — api/v1</span>
+      </div>
+      <pre id="consoleOut"></pre>
+    </div>
+  </section>
+
+  <!-- ================= TRUST: модели ================= -->
+  <section class="trust-strip">
+    <div class="trust-label">Одним ключом — все топовые семейства</div>
+    <div class="trust-models">
+      <span>GPT-5.6</span><span>Claude Opus</span><span>Kimi K2.6</span>
+      <span>Qwen</span><span>GLM</span><span>Fable</span>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="block" id="models">
+    <div class="section-head">
+      <h2>Цены — без сюрпризов</h2>
+      <div class="sub">Прозрачная ставка за токен. Никаких скрытых множителей, подписок и «позвоните нам».</div>
+    </div>
+    <div class="pricing-table">
+      <table>
+        <thead>
+          <tr><th>Модель</th><th>Вход / 1M</th><th>Выход / 1M</th><th>Upstream</th></tr>
+        </thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+    </div>
+    <div class="pricing-note">Пополнение от $1. Минимальный спрос — одна модель, один токен. Остаток не сгорает.</div>
+  </section>
+
+  <!-- ================= USE CASES ================= -->
+  <section class="block" id="use">
+    <div class="section-head">
+      <h2>Под что подключаешь</h2>
+      <div class="sub">Один ключ — любой сценарий</div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3>Чат-боты</h3>
+        <p>Поддержка, ассистенты, «нейросеть онлайн» для клиентов. Стриминг из коробки — токены списываются только по факту.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg></div>
+        <h3>Кодинг</h3>
+        <p>Автодополнение, агенты, code review. GPT-5.6 и Opus отвечают по-настоящему — без «токен улетел» сюрпризов.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3H8a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3h-1a3 3 0 0 0-3-3zm3 6H9a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1zM9 11h6M9 14h6"/></svg></div>
+        <h3>Агенты и автоматизация</h3>
+        <p>Пайплайны, парсинг, генерация контента. Стабильный формат ответа — встраивается в любой стек.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CODE ================= -->
+  <section class="block" id="code">
+    <div class="grid-2">
+      <div class="panel code-panel">
+        <h3>Два шага до первого запроса</h3>
+        <pre id="codeBlock"><span class="cm"># 1. пополни баланс в кабинете</span>
+<span class="cm"># 2. получи ключ sk-... и запускай:</span>
+
+<span class="kw">pip</span> install openai
+
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="kw">"APP_URL/v1"</span>,
+    api_key=<span class="kw">"sk-..."</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="kw">"gpt-5.6"</span>,
+    messages=[{<span class="kw">"role"</span>: <span class="kw">"user"</span>,
+               <span class="kw">"content"</span>: <span class="kw">"привет"</span>}],
+)</pre>
+        <button class="btn btn-sm copy-btn" onclick="copyCode()">⧉ Копировать</button>
+      </div>
+      <div class="panel">
+        <h3>Почему Extance</h3>
+        <table class="why-table">
+          <tr><td class="faint">Цена</td><td>ниже рыночной, единая ставка входа и выхода</td></tr>
+          <tr><td class="faint">Оплата</td><td>крипта через CryptoBot, зачисление за секунды</td></tr>
+          <tr><td class="faint">Формат</td><td>drop-in замена OpenAI — меняешь base_url</td></tr>
+          <tr><td class="faint">Модели</td><td>GPT · Opus · Kimi · Qwen · GLM · Fable</td></tr>
+          <tr><td class="faint">Вход</td><td>от $1, без подписок и обязательств</td></tr>
+          <tr><td class="faint">Остаток</td><td>не сгорает — только фактическое использование</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <div class="section-head">
+      <h2>Вопросы</h2>
+      <div class="sub">Коротко о главном</div>
+    </div>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>Как это работает?</summary>
+        <div>Регистрируешься, пополняешь баланс в крипте (CryptoBot), создаёшь API-ключ и подключаешься как к обычному OpenAI — меняешь только <code>base_url</code>. Токены списываются по факту использования.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Что за модели внутри?</summary>
+        <div>GPT-5.6, Claude Opus 5 / 4.8, Kimi K2.6, Qwen, GLM, Fable. Полный список с ценами — в таблице выше, актуальный набор — в <code>GET /v1/models</code>.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Совместимо с OpenAI SDK?</summary>
+        <div>Да, на 100%. Работают <code>openai</code>, <code>langchain</code>, <code>llama_index</code> и любой клиент, умеющий кастомный base_url. Стриминг поддерживается.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Как пополнить и сколько минимум?</summary>
+        <div>Через CryptoBot — крипта (USDT и др.), от $1. Зачисление автоматическое, в течение секунд после оплаты.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Баланс сгорит?</summary>
+        <div>Нет. Спишется только фактически использованное количество токенов. Пополненное лежит до тех пор, пока ты им не воспользуешься.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Что если сервис недоступен?</summary>
+        <div>Запросы маршрутизируются на несколько upstream-провайдеров с автоматическим фолбэком — если один лёг, ответит запасной.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final-cta">
+    <h2>Готов начать?</h2>
+    <p>Ключ через минуту. Без карты, без подписок.</p>
+    <a href="APP_URL/register" class="btn btn-primary btn-lg" id="finalStart">Создать аккаунт</a>
+    <div class="hint">Пополнение от $1 · остаток не сгорает</div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <div class="foot-grid">
+    <div>
+      <div class="logo"><img src="logo.svg" class="logo-img" alt="Extance">EXTANCE</div>
+      <p class="muted" style="margin-top:10px; max-width:260px;">OpenAI-совместимый API к нейросетям. Демпинговые цены, крипто-оплата, никакого трения.</p>
+    </div>
+    <div class="foot-links">
+      <b>Продукт</b>
+      <a href="#models">Цены</a>
+      <a href="#code">Документация</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="foot-links">
+      <b>Поддержка</b>
+      <a href="APP_URL/login">Кабинет</a>
+      <a href="APP_URL/register">Регистрация</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 EXTANCE<span class="red">.</span> · оплата в крипте · uptime-фолбэк между провайдерами</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
