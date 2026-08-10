@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 177 128">
-  <path fill="#f1f1f3" d="M43 41 60 25h73l-17 16H43Z"/>
-  <path fill="#f1f1f3" d="M43 56h83l-16 16H59v15h74l-16 16H43V56Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+  <!-- стойка E -->
+  <path fill="#f1f1f3" d="M27 16h26v98H27z"/>
+  <!-- верхнее плечо: длинное, срез -->
+  <path fill="#f1f1f3" d="M53 16h67l-16 26H53z"/>
+  <!-- среднее плечо: короче, срез -->
+  <path fill="#f1f1f3" d="M53 52h53l-16 26H53z"/>
+  <!-- нижнее плечо: самое длинное, срез -->
+  <path fill="#f1f1f3" d="M53 88h77l-16 26H53z"/>
 </svg>

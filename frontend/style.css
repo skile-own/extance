@@ -55,21 +55,20 @@ a:hover { color: var(--red); }
 
 /* ---------- header ---------- */
 header {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255,255,255,.05);
   background: rgba(5,5,7,.8);
   backdrop-filter: blur(12px);
   position: sticky; top: 0; z-index: 20;
 }
-.nav { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
 .logo {
-  font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 1.5px;
-  display: flex; align-items: center; gap: 10px;
+  font-family: var(--sans); font-weight: 800; font-size: 23px; letter-spacing: 2.5px;
+  display: flex; align-items: center; gap: 16px;
 }
-.logo-img { width: 26px; height: auto; display: block; }
-.logo .dot {
-  width: 8px; height: 8px; background: var(--red); border-radius: 50%;
-  box-shadow: 0 0 14px var(--red);
-  animation: pulse 2.6s infinite;
+.logo-img { width: 31px; height: auto; display: block; }
+.logo .ldot {
+  width: 7px; height: 7px; background: var(--red); border-radius: 50%;
+  margin-left: 3px; box-shadow: 0 0 12px rgba(255,45,63,.5);
 }
 @keyframes pulse {
   0%, 100% { opacity: 1; box-shadow: 0 0 14px var(--red); }
