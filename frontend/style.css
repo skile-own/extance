@@ -63,8 +63,9 @@ header {
 .nav { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
 .logo {
   font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: 1.5px;
-  display: flex; align-items: center; gap: 9px;
+  display: flex; align-items: center; gap: 10px;
 }
+.logo-img { width: 26px; height: auto; display: block; }
 .logo .dot {
   width: 8px; height: 8px; background: var(--red); border-radius: 50%;
   box-shadow: 0 0 14px var(--red);
