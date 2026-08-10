@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет — EXTANCE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 128'><path fill='%23f1f1f3' d='M43 41 60 25h73l-17 16H43Z'/><path fill='%23f1f1f3' d='M43 56h83l-16 16H59v15h74l-16 16H43V56Z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="EXTANCE">EXTANCE</a>
+    <div class="nav-links">
+      <a href="/" class="link hide-m">Главная</a>
+      <a href="/admin" class="link hide-m" id="adminLink" style="display:none;">Админ</a>
+      <button class="btn btn-sm" onclick="logout()">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="dash">
+    <div class="stat-row">
+      <div class="stat"><div class="v red" id="balance">—</div><div class="l">Баланс, $</div></div>
+      <div class="stat"><div class="v" id="reqs">—</div><div class="l">Запросов / 24ч</div></div>
+      <div class="stat"><div class="v" id="tokens">—</div><div class="l">Токенов / 24ч</div></div>
+      <div class="stat"><div class="v" id="spent">—</div><div class="l">Потрачено / 24ч</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3><span class="hl">Расход</span> за 7 дней</h3>
+        <svg class="chart-svg" id="usageChart"></svg>
+      </div>
+      <div class="panel">
+        <h3><span class="hl">Пополнить</span> баланс</h3>
+        <div class="field">
+          <label>Сумма, USD (мин 1)</label>
+          <input type="number" id="amount" min="1" step="1" value="10">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="makeInvoice()">Создать инвойс CryptoBot</button>
+        <div id="invoiceBox" style="display:none; margin-top:14px;">
+          <p class="muted" style="font-size:13px; margin-bottom:8px;">Оплати по ссылке — баланс зачислится автоматически:</p>
+          <div class="kv inv-url" id="invoiceUrl"></div>
+          <button class="btn btn-sm" style="width:100%; margin-top:8px;" onclick="window.open(document.getElementById('invoiceUrl').textContent,'_blank')">Открыть оплату</button>
+          <div class="inv-status" id="invStatus">Ожидаем оплату…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="hl">API</span>-ключи</h3>
+      <button class="btn btn-primary btn-sm" onclick="createKey()">＋ Создать ключ</button>
+      <div class="kv" id="newKey" style="display:none; margin-top:12px;"></div>
+      <button class="btn btn-sm copy-btn" id="copyNew" style="display:none; margin-top:8px;" onclick="copyNewKey()">Копировать</button>
+      <div style="overflow-x:auto;">
+        <table style="margin-top:16px;">
+          <thead><tr><th>Ключ</th><th>Создан</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="keysBody"><tr><td colspan="4" class="muted">Загрузка…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="hl">Транзакции</span></h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Дата</th><th>Тип</th><th>Сумма</th><th>Описание</th></tr></thead>
+          <tbody id="txBody"><tr><td colspan="4" class="muted">Загрузка…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

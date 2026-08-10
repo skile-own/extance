@@ -3,6 +3,7 @@ import logging
 
 import uvicorn
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -18,6 +19,18 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 log = logging.getLogger("main")
 
 app = FastAPI(title="Extance")
+
+# CORS: фронт живёт отдельно (Vercel), API — на бэкенде
+_cfg = get_config()
+_front = _cfg.get("app", {}).get("frontend_url", "")
+if _front:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[_front],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")

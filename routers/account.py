@@ -10,6 +10,13 @@ from core.cryptobot import create_invoice, process_invoice, verify_signature
 router = APIRouter(prefix="/api")
 
 
+def _cookie_kwargs():
+    """Куки под кросс-домен: в проде (https) SameSite=None + Secure, локально — lax."""
+    from config import get_config as _gc
+    secure = _gc().get("app", {}).get("cookie_secure", False)
+    return {"httponly": True, "samesite": "none" if secure else "lax", "secure": secure}
+
+
 class RegisterReq(BaseModel):
     username: str
     password: str
@@ -37,7 +44,7 @@ async def register(req: RegisterReq, response: Response):
         raise HTTPException(status_code=409, detail="Username already taken")
     user = await db.create_user(username, req.password)
     token = await db.create_session(user["id"])
-    response.set_cookie("session", token, httponly=True, samesite="lax")
+    response.set_cookie("session", token, **_cookie_kwargs())
     return {"id": user["id"], "username": user["username"]}
 
 
@@ -49,7 +56,7 @@ async def login(req: LoginReq, response: Response):
     if not user["active"]:
         raise HTTPException(status_code=403, detail="Account disabled")
     token = await db.create_session(user["id"])
-    response.set_cookie("session", token, httponly=True, samesite="lax")
+    response.set_cookie("session", token, **_cookie_kwargs())
     return {"id": user["id"], "username": user["username"], "is_admin": user["is_admin"]}
 
 

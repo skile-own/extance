@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — EXTANCE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 128'><path fill='%23f1f1f3' d='M43 41 60 25h73l-17 16H43Z'/><path fill='%23f1f1f3' d='M43 56h83l-16 16H59v15h74l-16 16H43V56Z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="EXTANCE">EXTANCE</a>
+    <div class="nav-links">
+      <a href="/" class="link">← На главную</a>
+      <a href="/register" class="btn btn-sm">Регистрация</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="auth-box">
+    <h1>Вход</h1>
+    <p class="sub">Баланс, ключи и пополнение в кабинете</p>
+    <form id="authForm">
+      <div class="field">
+        <label>Логин</label>
+        <input type="text" id="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg">Войти</button>
+    </form>
+    <div class="auth-foot">Нет аккаунта? <a href="/register">Зарегистрируйся</a></div>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script>
+document.getElementById("authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await api("/login", { method: "POST", body: JSON.stringify({
+      username: document.getElementById("username").value,
+      password: document.getElementById("password").value,
+    })});
+    location.href = "/dashboard";
+  } catch (err) { toast(err.message, false); }
+});
+</script>
+</body>
+</html>

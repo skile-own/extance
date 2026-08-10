@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ — EXTANCE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 128'><path fill='%23f1f1f3' d='M43 41 60 25h73l-17 16H43Z'/><path fill='%23f1f1f3' d='M43 56h83l-16 16H59v15h74l-16 16H43V56Z'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="EXTANCE">EXTANCE</a>
+    <div class="nav-links">
+      <a href="/dashboard" class="link hide-m">Кабинет</a>
+      <button class="btn btn-sm" onclick="logout()">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="dash">
+    <div class="stat-row">
+      <div class="stat"><div class="v" id="uCount">—</div><div class="l">Юзеров</div></div>
+      <div class="stat"><div class="v" id="aReqs">—</div><div class="l">Запросов / 24ч</div></div>
+      <div class="stat"><div class="v" id="aTokens">—</div><div class="l">Токенов / 24ч</div></div>
+      <div class="stat"><div class="v red" id="aSpent">—</div><div class="l">Потрачено / 24ч</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3><span class="hl">Создать</span> юзера</h3>
+        <div class="field"><label>Логин</label><input id="nu_user"></div>
+        <div class="field"><label>Пароль</label><input id="nu_pass" type="password"></div>
+        <div class="field"><label>Начальный баланс, $</label><input id="nu_bal" type="number" step="0.01" value="0"></div>
+        <button class="btn btn-primary btn-block" onclick="adminCreateUser()">Создать</button>
+      </div>
+      <div class="panel">
+        <h3><span class="hl">Тест</span> провайдеров</h3>
+        <p class="muted" style="font-size:13px; margin-bottom:14px;">Пингует каждый маршрут каждой модели — видно, какие ключи живые, а какие отдают 500/таймаут.</p>
+        <button class="btn btn-primary btn-block" onclick="testProviders()">Запустить тест</button>
+        <div id="testResults" style="margin-top:14px;"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="hl">Юзеры</span></h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ID</th><th>Логин</th><th>Баланс</th><th>Создан</th><th>Статус</th><th>Баланс</th><th>Активность</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="7" class="muted">Загрузка…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
