@@ -2,6 +2,8 @@
 
 OpenAI-совместимый API-прокси к нейросетям (GPT-5.6, Claude Opus, Kimi, Qwen, GLM) с балансами юзеров, пополнением через CryptoBot и маршрутизацией по нескольким upstream-провайдерам с фолбэком.
 
+**🌐 Живой лендинг:** https://frontend-rouge-beta-99.vercel.app
+
 ## Стек
 
 - FastAPI + httpx (async)
