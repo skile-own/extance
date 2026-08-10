@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extance — API к нейросетям по демпинговым ценам</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23050505'/><circle cx='50' cy='50' r='18' fill='%23ff2d3f'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo"><span class="dot"></span>EXTANCE</a>
+    <div class="nav-links">
+      <a href="#models" class="link hide-m">Модели</a>
+      <a href="#code" class="link hide-m">Подключение</a>
+      <a href="APP_URL/login" class="btn btn-sm btn-ghost" id="loginBtn">Войти</a>
+      <a href="APP_URL/register" class="btn btn-sm btn-primary" id="startBtn">Начать</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="tag anim-in">one key · every model</div>
+    <h1 class="anim-in d1">Нейросети<br>по цене <span class="red">токенов</span>.</h1>
+    <p class="anim-in d2">GPT-5.6, Claude Opus, Kimi, Qwen, GLM — через единый OpenAI-совместимый API. Платишь только за то, что использовал. Пополнение в крипте за минуту, без подписок и VPN.</p>
+    <div class="cta anim-in d3">
+      <a href="APP_URL/register" class="btn btn-primary btn-lg" id="heroStart">Создать аккаунт</a>
+      <a href="#code" class="btn btn-ghost btn-lg">Документация</a>
+    </div>
+    <div class="hint">от $0.04 / 1M токенов</div>
+
+    <div class="console anim-in d3">
+      <div class="bar">
+        <span class="c r"></span><span class="c g"></span><span class="c y"></span>
+        <span class="t">extance — api</span>
+      </div>
+      <pre id="consoleOut"></pre>
+    </div>
+
+    <div class="badges">
+      <span class="badge">openai-compatible</span>
+      <span class="badge">streaming</span>
+      <span class="badge">cryptobot</span>
+      <span class="badge">от <b>$0.04</b>/1M</span>
+    </div>
+  </section>
+
+  <section class="block" id="models">
+    <div class="section-head">
+      <h2>Модели <span class="red">/</span> цены</h2>
+      <div class="sub">за 1 миллион токенов · вход и выход по одинаковой ставке</div>
+    </div>
+    <div class="grid" id="modelsGrid">
+      <!-- модели подтянутся из app.js -->
+    </div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Как подключить</h3>
+        <pre><span class="cm"># установи SDK</span>
+<span class="kw">pip</span> install openai
+
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="kw">"APP_URL/v1"</span>,
+    api_key=<span class="kw">"sk-..."</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="kw">"gpt-5.6"</span>,
+    messages=[{<span class="kw">"role"</span>: <span class="kw">"user"</span>, <span class="kw">"content"</span>: <span class="kw">"привет"</span>}],
+)</pre>
+      </div>
+      <div class="panel">
+        <h3>Почему Extance</h3>
+        <table>
+          <tr><td class="faint">Цена</td><td>ниже рыночной, без скрытых множителей</td></tr>
+          <tr><td class="faint">Оплата</td><td>крипта через CryptoBot, мгновенно</td></tr>
+          <tr><td class="faint">Формат</td><td>100% совместим с OpenAI SDK</td></tr>
+          <tr><td class="faint">Модели</td><td>GPT · Opus · Kimi · Qwen · GLM</td></tr>
+          <tr><td class="faint">Пополнение</td><td>от $1, без подписок</td></tr>
+        </table>
+        <div style="margin-top:18px;">
+          <a href="APP_URL/register" class="btn btn-ghost btn-block" id="docsStart">Создать аккаунт и получить ключ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  EXTANCE<span class="red">.</span> — API к нейросетям · © 2026
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
