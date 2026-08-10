@@ -1,0 +1,36 @@
+{
+  "app": {
+    "name": "Extance",
+    "host": "127.0.0.1",
+    "port": 8000,
+    "allow_registration": true,
+    "min_balance_for_request": 0.01
+  },
+  "cryptobot": {
+    "api_token": "PASTE_YOUR_CRYPTOBOT_API_TOKEN",
+    "asset": "USDT",
+    "fiat": "USD",
+    "mode": "poll",
+    "webhook_url": "",
+    "webhook_secret": ""
+  },
+  "admin": {
+    "username": "admin",
+    "password": "changeme"
+  },
+  "providers": {
+    "cun": { "base_url": "https://api.cun.ai/v1", "api_key": "PASTE_CUN_KEY", "enabled": true },
+    "seekai": { "base_url": "https://api.seekai.com/v1", "api_key": "PASTE_SEEKAI_KEY", "enabled": true },
+    "hcnsec": { "base_url": "https://api.hcnsec.com/v1", "api_key": "PASTE_HCNSEC_KEY", "enabled": true },
+    "tabitoken": { "base_url": "https://api.tabitoken.com/v1", "api_key": "PASTE_TABITOKEN_KEY", "enabled": true }
+  },
+  "models": {
+    "gpt-5.6":     { "price": { "input": 0.08, "output": 0.08 }, "routes": [ { "provider": "cun", "model": "gpt-5.6" }, { "provider": "seekai", "model": "gpt-5-6-terra" } ] },
+    "opus-5":      { "price": { "input": 0.10, "output": 0.10 }, "routes": [ { "provider": "tabitoken", "model": "opus-5" }, { "provider": "cun", "model": "opus" } ] },
+    "opus-4.8":    { "price": { "input": 0.08, "output": 0.08 }, "routes": [ { "provider": "tabitoken", "model": "opus-4.8" }, { "provider": "cun", "model": "opus" } ] },
+    "kimi-k2.6":   { "price": { "input": 0.05, "output": 0.05 }, "routes": [ { "provider": "hcnsec", "model": "kimi-k2.6" }, { "provider": "cun", "model": "kimi" } ] },
+    "qwen-max":    { "price": { "input": 0.04, "output": 0.04 }, "routes": [ { "provider": "cun", "model": "qwen" }, { "provider": "hcnsec", "model": "qwen" } ] },
+    "glm-4.6":     { "price": { "input": 0.04, "output": 0.04 }, "routes": [ { "provider": "cun", "model": "glm" }, { "provider": "seekai", "model": "glm" } ] },
+    "fable-1":     { "price": { "input": 0.06, "output": 0.06 }, "routes": [ { "provider": "cun", "model": "fable" } ] }
+  }
+}

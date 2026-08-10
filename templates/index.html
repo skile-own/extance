@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}API к нейросетям по демпинговым ценам{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="tag anim-in">one key · every model</div>
+  <h1 class="anim-in d1">Нейросети<br>по цене <span class="red">токенов</span>.</h1>
+  <p class="anim-in d2">GPT-5.6, Claude Opus, Kimi, Qwen, GLM — через единый OpenAI-совместимый API. Платишь только за то, что использовал. Пополнение в крипте за минуту, без подписок и VPN.</p>
+  <div class="cta anim-in d3">
+    {% if user %}
+      <a href="/dashboard" class="btn btn-primary btn-lg">В кабинет</a>
+    {% else %}
+      <a href="/register" class="btn btn-primary btn-lg">Создать аккаунт</a>
+      <a href="/docs" class="btn btn-ghost btn-lg">Документация</a>
+    {% endif %}
+  </div>
+  <div class="hint">от $0.04 / 1M токенов</div>
+
+  <div class="console anim-in d3">
+    <div class="bar">
+      <span class="c r"></span><span class="c g"></span><span class="c y"></span>
+      <span class="t">extance — api</span>
+    </div>
+    <pre id="consoleOut"></pre>
+  </div>
+
+  <div class="badges">
+    <span class="badge">openai-compatible</span>
+    <span class="badge">streaming</span>
+    <span class="badge">cryptobot</span>
+    <span class="badge">от <b>$0.04</b>/1M</span>
+  </div>
+</section>
+
+<section class="block" id="models">
+  <div class="section-head">
+    <h2>Модели <span style="color:var(--red)">/</span> цены</h2>
+    <div class="sub">за 1 миллион токенов · вход и выход по одинаковой ставке</div>
+  </div>
+  <div class="grid">
+    {% for m in models %}
+    <div class="card">
+      <span class="tag-model">API</span>
+      <h3 class="model">{{ m.id }}</h3>
+      <div class="price">${{ m.price.input }} / 1M</div>
+      <div class="prov">{{ m.providers|join(' · ') }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block">
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Как подключить</h3>
+      <pre><span class="cm"># установи SDK</span>
+<span class="kw">pip</span> install openai
+
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="kw">"{{ host }}/v1"</span>,
+    api_key=<span class="kw">"sk-..."</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="kw">"gpt-5.6"</span>,
+    messages=[{<span class="kw">"role"</span>: <span class="kw">"user"</span>, <span class="kw">"content"</span>: <span class="kw">"привет"</span>}],
+)</pre>
+    </div>
+    <div class="panel">
+      <h3>Почему Extance</h3>
+      <table>
+        <tr><td class="faint">Цена</td><td>ниже рыночной, без скрытых множителей</td></tr>
+        <tr><td class="faint">Оплата</td><td>крипта через CryptoBot, мгновенно</td></tr>
+        <tr><td class="faint">Формат</td><td>100% совместим с OpenAI SDK</td></tr>
+        <tr><td class="faint">Модели</td><td>GPT · Opus · Kimi · Qwen · GLM</td></tr>
+        <tr><td class="faint">Пополнение</td><td>от $1, без подписок</td></tr>
+      </table>
+      <div style="margin-top:18px;">
+        <a href="/docs" class="btn btn-ghost btn-block">Читать документацию</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const lines = [
+  '<span class="ln">01</span> <span class="req">$ python /tmp/chat.py</span>',
+  '<span class="ln">02</span> <span class="req">model: gpt-5.6 · tokens: 182</span>',
+  '<span class="ln">03</span> <span class="resp">Extance отвечает меньше, чем за секунду.</span>',
+  '<span class="ln">04</span> <span class="resp">Подключай любой OpenAI-совместимый код —</span>',
+  '<span class="ln">05</span> <span class="resp">и твой баланс тратится только на реальные токены.</span>',
+  '<span class="ln">06</span> <span class="req">cost: $0.0000</span>',
+];
+const out = document.getElementById('consoleOut');
+let li = 0, ch = 0;
+function typeLine() {
+  if (li >= lines.length) { li = 0; ch = 0; setTimeout(typeLine, 3200); return; }
+  const html = lines.slice(0, li).join('\n');
+  const curLine = lines[li];
+  const bare = curLine.replace(/<[^>]+>/g, '');
+  if (ch <= bare.length) {
+    const prefix = bare.slice(0, ch).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    out.innerHTML = html + '\n' + curLine.split(/ (.*)/s)[0] + ' ' + prefix + '<span class="cur"></span>';
+    ch++;
+    setTimeout(typeLine, 14);
+  } else {
+    out.innerHTML = html + '\n' + curLine;
+    ch = 0; li++;
+    setTimeout(typeLine, 420);
+  }
+}
+setTimeout(typeLine, 600);
+</script>
+{% endblock %}

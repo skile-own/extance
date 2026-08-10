@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Вход' if mode=='login' else 'Регистрация' }}{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h2>{{ 'Войти' if mode=='login' else 'Создать аккаунт' }}</h2>
+  <form id="authForm">
+    <div class="field">
+      <label>Логин</label>
+      <input type="text" id="username" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">{{ 'Войти' if mode=='login' else 'Зарегистрироваться' }}</button>
+  </form>
+  <div class="auth-toggle">
+    {% if mode=='login' %}
+      Нет аккаунта? <a href="/register">Зарегистрируйся</a>
+    {% else %}
+      Уже есть? <a href="/login">Войти</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const mode = "{{ mode }}";
+document.getElementById('authForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const res = await api('/api/' + (mode==='login' ? 'login' : 'register'), {
+      method: 'POST',
+      body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value })
+    });
+    location.href = '/dashboard';
+  } catch (err) { toast(err.message, true); }
+});
+</script>
+{% endblock %}

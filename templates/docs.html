@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}API Docs{% endblock %}
+{% block content %}
+<div class="dash">
+  <div class="panel">
+    <h3>Базовый URL</h3>
+    <pre>https://{{ host }}/v1</pre>
+  </div>
+
+  <div class="panel">
+    <h3>Список моделей</h3>
+    <pre>GET /v1/models</pre>
+    <p class="muted" style="margin:10px 0;">Доступные модели:</p>
+    {% for m in models %}<code style="margin:0 4px 4px 0; display:inline-block;">{{ m.id }}</code>{% endfor %}
+  </div>
+
+  <div class="panel">
+    <h3>Чат (OpenAI SDK)</h3>
+    <pre>from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://{{ host }}/v1",
+    api_key="sk-ВАШ_КЛЮЧ",
+)
+
+resp = client.chat.completions.create(
+    model="gpt-5.6",
+    messages=[{"role": "user", "content": "Привет, расскажи о себе"}],
+    stream=False,
+)
+print(resp.choices[0].message.content)</pre>
+  </div>
+
+  <div class="panel">
+    <h3>Стриминг</h3>
+    <pre>stream = client.chat.completions.create(
+    model="opus-5",
+    messages=[{"role": "user", "content": "Напиши хайку"}],
+    stream=True,
+)
+for chunk in stream:
+    if chunk.choices and chunk.choices[0].delta.content:
+        print(chunk.choices[0].delta.content, end="")</pre>
+  </div>
+
+  <div class="panel">
+    <h3>curl</h3>
+    <pre>curl https://{{ host }}/v1/chat/completions \
+  -H "Authorization: Bearer sk-ВАШ_КЛЮЧ" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-5.6",
+    "messages": [{"role": "user", "content": "hi"}]
+  }'</pre>
+  </div>
+
+  <div class="panel">
+    <h3>Цены</h3>
+    <table>
+      <thead><tr><th>Модель</th><th>$ / 1M in</th><th>$ / 1M out</th></tr></thead>
+      <tbody>
+        {% for m in models %}
+        <tr><td><code>{{ m.id }}</code></td><td>{{ m.price.input }}</td><td>{{ m.price.output }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
