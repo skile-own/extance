@@ -3,205 +3,248 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Extance — API к нейросетям от $0.04/1M токенов</title>
-  <meta name="description" content="GPT-5.6, Claude Opus, Kimi, Qwen, GLM через единый OpenAI-совместимый API. Оплата в крипте, от $0.04 за 1M токенов, без подписок и VPN.">
+  <title>EXTANCE — нейросети по цене токенов</title>
+  <meta name="description" content="GPT-5.6, Claude Opus, Kimi, Qwen, GLM через единый OpenAI-совместимый API. От $0.04 за 1M токенов, оплата в крипте, без подписок.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 128'><path fill='%23f1f1f3' d='M43 41 60 25h73l-17 16H43Z'/><path fill='%23f1f1f3' d='M43 56h83l-16 16H59v15h74l-16 16H43V56Z'/></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg-grid"></div>
 
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="Extance">EXTANCE<span class="ldot"></span></a>
+    <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="EXTANCE">EXTANCE</a>
     <div class="nav-links">
-      <a href="#models" class="link hide-m">Модели</a>
-      <a href="#use" class="link hide-m">Возможности</a>
-      <a href="#faq" class="link hide-m">FAQ</a>
-      <a href="APP_URL/login" class="btn btn-sm btn-ghost" id="loginBtn">Войти</a>
-      <a href="APP_URL/register" class="btn btn-sm btn-primary" id="startBtn">Начать</a>
+      <a href="#pricing" class="link">Цены</a>
+      <a href="#capabilities" class="link">Возможности</a>
+      <a href="#code" class="link">Интеграция</a>
+      <a href="#faq" class="link">FAQ</a>
+      <a href="APP_URL/register" class="btn btn-sm btn-primary">Начать</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+
   <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="tag anim-in">one key · every model · no subscription</div>
-    <h1 class="anim-in d1">Нейросети по цене <span class="red">токенов</span>.<br>От $0.04 за миллион.</h1>
-    <p class="anim-in d2">GPT-5.6, Claude Opus, Kimi, Qwen, GLM — один OpenAI-совместимый ключ для всего. Платишь только за использованные токены. Пополнение в крипте за 30 секунд.</p>
-    <div class="cta anim-in d3">
-      <a href="APP_URL/register" class="btn btn-primary btn-lg" id="heroStart">Создать аккаунт <span class="btn-note">без карты</span></a>
-      <a href="#code" class="btn btn-ghost btn-lg">Посмотреть код</a>
-    </div>
-    <div class="hero-stats anim-in d3">
-      <div class="hs"><b>7</b><span>моделей</span></div>
-      <div class="hs"><b>$0.04</b><span>за 1M токенов</span></div>
-      <div class="hs"><b>30с</b><span>до первого запроса</span></div>
-      <div class="hs"><b>100%</b><span>OpenAI-совместимо</span></div>
-    </div>
-
-    <!-- живая консоль: печатается, потом стоп на полной + курсор -->
-    <div class="console anim-in d3">
-      <div class="bar">
-        <span class="c r"></span><span class="c g"></span><span class="c y"></span>
-        <span class="t">extance — api/v1</span>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow anim-in">
+          <span class="label red">EXTANCE · AI API</span>
+        </div>
+        <h1 class="headline hero-headline anim-in d1">Нейросети<br>по цене токенов.</h1>
+        <p class="lead hero-sub anim-in d2">GPT-5.6, Claude Opus, Kimi, Qwen, GLM — через единый OpenAI-совместимый API. Один ключ на всё. Платишь только за то, что использовал, без подписок и скрытых множителей.</p>
+        <div class="hero-cta anim-in d3">
+          <a href="APP_URL/register" class="btn btn-primary btn-lg">Создать аккаунт <span class="code">/v1</span></a>
+          <a href="#code" class="btn btn-ghost btn-lg">Интеграция</a>
+        </div>
+        <div class="hero-meta">
+          <div class="m"><b class="num">7</b><span>моделей</span></div>
+          <div class="m"><b class="num">$0.04</b><span>за 1M токенов</span></div>
+          <div class="m"><b class="num">30с</b><span>до первого запроса</span></div>
+          <div class="m"><b>OpenAI</b><span>совместимый формат</span></div>
+        </div>
       </div>
-      <pre id="consoleOut"></pre>
+
+      <!-- абстрактная композиция: фирменная E + поток API -->
+      <div class="hero-art anim-in d2" aria-hidden="true">
+        <svg viewBox="0 0 480 360" fill="none">
+          <!-- поток запросов к знаку -->
+          <path class="flow-line" d="M12 320 H150"/>
+          <path class="flow-line" d="M12 296 H130"/>
+          <path class="flow-line red" d="M12 344 H175"/>
+          <path class="flow-line" d="M70 320 V150"/>
+          <circle class="node w" cx="150" cy="320" r="3"/>
+          <circle class="node w" cx="130" cy="296" r="3"/>
+          <circle class="node" cx="175" cy="344" r="4"/>
+          <circle class="node w" cx="70" cy="150" r="3"/>
+          <circle class="node w" cx="70" cy="120" r="2.5"/>
+          <text class="label-art" x="12" y="40">ai-infra / v1</text>
+          <text class="label-art red" x="12" y="60">200 · ok</text>
+          <text class="label-art" x="300" y="344">tokens</text>
+          <!-- увеличенный знак E (призрачный контур-слой) -->
+          <g transform="translate(150 70) scale(1.7)">
+            <path class="e-ghost" d="M43 41 60 25h73l-17 16H43Z"/>
+            <path class="e-ghost" d="M43 56h83l-16 16H59v15h74l-16 16H43V56Z"/>
+          </g>
+          <!-- красный шеврон-акцент в духе знака -->
+          <path class="flow-line red" d="M320 100 l18 -18 h22 l-18 18 Z"/>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <!-- ================= TRUST: модели ================= -->
-  <section class="trust-strip">
-    <div class="trust-label">Одним ключом — все топовые семейства</div>
-    <div class="trust-models">
-      <span>GPT-5.6</span><span>Claude Opus</span><span>Kimi K2.6</span>
-      <span>Qwen</span><span>GLM</span><span>Fable</span>
+  <!-- ================= TRUST: МОДЕЛИ ================= -->
+  <div class="trust">
+    <div class="wrap trust-inner">
+      <span class="t">GPT-5.6</span>
+      <span class="t">Claude Opus 5</span>
+      <span class="t">Kimi K2.6</span>
+      <span class="t">Qwen</span>
+      <span class="t">GLM-4.6</span>
+      <span class="t">Fable</span>
+      <span class="t" style="color:var(--faint)">… 7 моделей, один ключ</span>
     </div>
-  </section>
+  </div>
 
   <!-- ================= PRICING ================= -->
-  <section class="block" id="models">
+  <section class="section" id="pricing">
     <div class="section-head">
-      <h2>Цены — без сюрпризов</h2>
-      <div class="sub">Прозрачная ставка за токен. Никаких скрытых множителей, подписок и «позвоните нам».</div>
+      <h2 class="section-title">Цены<span class="red">.</span></h2>
+      <span class="label">прозрачно · без скрытых множителей</span>
     </div>
-    <div class="pricing-table">
-      <table>
-        <thead>
-          <tr><th>Модель</th><th>Вход / 1M</th><th>Выход / 1M</th><th>Upstream</th></tr>
-        </thead>
-        <tbody id="priceBody"></tbody>
-      </table>
-    </div>
-    <div class="pricing-note">Пополнение от $1. Минимальный спрос — одна модель, один токен. Остаток не сгорает.</div>
+    <table class="price-table reveal">
+      <thead>
+        <tr><th>Модель</th><th>Вход / 1M</th><th>Выход / 1M</th><th>Upstream</th></tr>
+      </thead>
+      <tbody id="priceBody"></tbody>
+    </table>
+    <p class="price-note reveal">Пополнение от $1 через CryptoBot. Минимальный расход — один токен. Остаток не сгорает.</p>
   </section>
 
   <!-- ================= USE CASES ================= -->
-  <section class="block" id="use">
+  <section class="section" id="capabilities">
     <div class="section-head">
-      <h2>Под что подключаешь</h2>
-      <div class="sub">Один ключ — любой сценарий</div>
+      <h2 class="section-title">Что подключить<span class="red">.</span></h2>
+      <span class="label">одна интеграция · любой сценарий</span>
     </div>
-    <div class="grid">
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-        <h3>Чат-боты</h3>
-        <p>Поддержка, ассистенты, «нейросеть онлайн» для клиентов. Стриминг из коробки — токены списываются только по факту.</p>
+    <div class="cases reveal">
+      <div class="case">
+        <span class="idx">/ 01</span>
+        <h3>Чат-боты и ассистенты</h3>
+        <p>Поддержка, «нейросеть онлайн», персональные агенты. Стриминг из коробки — токены списываются по факту.</p>
+        <a href="#code" class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Интеграция</a>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg></div>
+      <div class="case">
+        <span class="idx">/ 02</span>
         <h3>Кодинг</h3>
-        <p>Автодополнение, агенты, code review. GPT-5.6 и Opus отвечают по-настоящему — без «токен улетел» сюрпризов.</p>
+        <p>Автодополнение, code review, рефакторинг. GPT-5.6 и Opus отвечают стабильно — без «промпт улетел».</p>
+        <a href="#code" class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Ключ</a>
       </div>
-      <div class="card">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3H8a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3h-1a3 3 0 0 0-3-3zm3 6H9a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1zM9 11h6M9 14h6"/></svg></div>
+      <div class="case">
+        <span class="idx">/ 03</span>
         <h3>Агенты и автоматизация</h3>
-        <p>Пайплайны, парсинг, генерация контента. Стабильный формат ответа — встраивается в любой стек.</p>
+        <p>Пайплайны, парсинг, генерация контента. Предсказуемый формат ответа — встраивается в любой стек.</p>
+        <a href="#code" class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Документация</a>
       </div>
     </div>
   </section>
 
   <!-- ================= CODE ================= -->
-  <section class="block" id="code">
-    <div class="grid-2">
-      <div class="panel code-panel">
-        <h3>Два шага до первого запроса</h3>
-        <pre id="codeBlock"><span class="cm"># 1. пополни баланс в кабинете</span>
-<span class="cm"># 2. получи ключ sk-... и запускай:</span>
+  <section class="section" id="code">
+    <div class="section-head">
+      <h2 class="section-title">Интеграция<span class="red">.</span></h2>
+      <span class="label">два шага до первого запроса</span>
+    </div>
+    <div class="code-grid">
+      <div class="reveal">
+        <div class="code-window">
+          <div class="code-bar">
+            <span class="c r"></span><span class="c g"></span><span class="c y"></span>
+            <span class="t">repl / python</span>
+          </div>
+          <pre id="codeBlock"><span class="cm"># 1. пополни баланс</span>
+<span class="cm"># 2. создай ключ sk-... в кабинете</span>
 
-<span class="kw">pip</span> install openai
+<span class="kw">pip install</span> openai
 
 <span class="kw">from</span> openai <span class="kw">import</span> OpenAI
 
 client = OpenAI(
-    base_url=<span class="kw">"APP_URL/v1"</span>,
-    api_key=<span class="kw">"sk-..."</span>,
+    <span class="cm">base_url</span>=<span class="st">"APP_URL/v1"</span>,
+    <span class="cm">api_key</span>=<span class="st">"sk-..."</span>,
 )
 
 resp = client.chat.completions.create(
-    model=<span class="kw">"gpt-5.6"</span>,
-    messages=[{<span class="kw">"role"</span>: <span class="kw">"user"</span>,
-               <span class="kw">"content"</span>: <span class="kw">"привет"</span>}],
+    <span class="cm">model</span>=<span class="st">"gpt-5.6"</span>,
+    <span class="cm">messages</span>=[{<span class="st">"role"</span>: <span class="st">"user"</span>,
+               <span class="st">"content"</span>: <span class="st">"привет"</span>}],
 )</pre>
-        <button class="btn btn-sm copy-btn" onclick="copyCode()">⧉ Копировать</button>
+        </div>
+        <div class="code-stats">
+          <div class="cs"><b class="num">0.9s</b><span>первый токен</span></div>
+          <div class="cs"><b class="num">$0.0001</b><span>стоимость ответа</span></div>
+          <div class="cs"><b>3</b><span>upstream-фолбэк</span></div>
+        </div>
       </div>
-      <div class="panel">
-        <h3>Почему Extance</h3>
-        <table class="why-table">
-          <tr><td class="faint">Цена</td><td>ниже рыночной, единая ставка входа и выхода</td></tr>
-          <tr><td class="faint">Оплата</td><td>крипта через CryptoBot, зачисление за секунды</td></tr>
-          <tr><td class="faint">Формат</td><td>drop-in замена OpenAI — меняешь base_url</td></tr>
-          <tr><td class="faint">Модели</td><td>GPT · Opus · Kimi · Qwen · GLM · Fable</td></tr>
-          <tr><td class="faint">Вход</td><td>от $1, без подписок и обязательств</td></tr>
-          <tr><td class="faint">Остаток</td><td>не сгорает — только фактическое использование</td></tr>
-        </table>
+
+      <div class="code-facts reveal">
+        <div class="f"><span class="k">01</span><div><h4>Drop-in совместимость</h4><p>Меняешь только <code>base_url</code> — весь OpenAI SDK, LangChain, LlamaIndex работают без изменений.</p></div></div>
+        <div class="f"><span class="k">02</span><div><h4>Стриминг и фолбэк</h4><p>SSE-поток из коробки. Если upstream лёг — запрос автоматически уходит на запасной провайдер.</p></div></div>
+        <div class="f"><span class="k">03</span><div><h4>Оплата в крипте</h4><p>Пополнение через CryptoBot за секунды. Ключ — сразу после регистрации.</p></div></div>
       </div>
     </div>
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section class="block" id="faq">
+  <section class="section" id="faq">
     <div class="section-head">
-      <h2>Вопросы</h2>
-      <div class="sub">Коротко о главном</div>
+      <h2 class="section-title">Вопросы<span class="red">.</span></h2>
+      <span class="label">коротко о главном</span>
     </div>
-    <div class="faq">
+    <div class="faq reveal">
       <details class="faq-item">
         <summary>Как это работает?</summary>
-        <div>Регистрируешься, пополняешь баланс в крипте (CryptoBot), создаёшь API-ключ и подключаешься как к обычному OpenAI — меняешь только <code>base_url</code>. Токены списываются по факту использования.</div>
+        <div class="faq-body">Регистрируешься, пополняешь баланс в крипте, создаёшь API-ключ и подключаешься как к обычному OpenAI — меняя только <code>base_url</code>. Токены списываются по факту.</div>
       </details>
       <details class="faq-item">
         <summary>Что за модели внутри?</summary>
-        <div>GPT-5.6, Claude Opus 5 / 4.8, Kimi K2.6, Qwen, GLM, Fable. Полный список с ценами — в таблице выше, актуальный набор — в <code>GET /v1/models</code>.</div>
+        <div class="faq-body">GPT-5.6, Claude Opus 5 / 4.8, Kimi K2.6, Qwen, GLM, Fable. Полный список в таблице выше, актуальный набор — в <code>GET /v1/models</code>.</div>
       </details>
       <details class="faq-item">
         <summary>Совместимо с OpenAI SDK?</summary>
-        <div>Да, на 100%. Работают <code>openai</code>, <code>langchain</code>, <code>llama_index</code> и любой клиент, умеющий кастомный base_url. Стриминг поддерживается.</div>
+        <div class="faq-body">Да, на 100%. Работают <code>openai</code>, <code>langchain</code>, <code>llama_index</code> и любой клиент с кастомным base_url. Стриминг поддерживается.</div>
       </details>
       <details class="faq-item">
         <summary>Как пополнить и сколько минимум?</summary>
-        <div>Через CryptoBot — крипта (USDT и др.), от $1. Зачисление автоматическое, в течение секунд после оплаты.</div>
+        <div class="faq-body">Через CryptoBot — крипта (USDT и др.), от $1. Зачисление автоматическое в течение секунд после оплаты.</div>
       </details>
       <details class="faq-item">
         <summary>Баланс сгорит?</summary>
-        <div>Нет. Спишется только фактически использованное количество токенов. Пополненное лежит до тех пор, пока ты им не воспользуешься.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Что если сервис недоступен?</summary>
-        <div>Запросы маршрутизируются на несколько upstream-провайдеров с автоматическим фолбэком — если один лёг, ответит запасной.</div>
+        <div class="faq-body">Нет. Спишется только фактически использованные токены. Всё остальное лежит до востребования.</div>
       </details>
     </div>
   </section>
 
   <!-- ================= FINAL CTA ================= -->
   <section class="final-cta">
-    <h2>Готов начать?</h2>
-    <p>Ключ через минуту. Без карты, без подписок.</p>
-    <a href="APP_URL/register" class="btn btn-primary btn-lg" id="finalStart">Создать аккаунт</a>
-    <div class="hint">Пополнение от $1 · остаток не сгорает</div>
+    <span class="label red anim-in">ключ через минуту</span>
+    <h2 class="headline anim-in d1">Готов начать?</h2>
+    <p class="lead anim-in d2" style="margin:0 auto;">Без карты, без подписок, без обязательств.</p>
+    <div class="anim-in d3">
+      <a href="APP_URL/register" class="btn btn-primary btn-lg">Создать аккаунт</a>
+    </div>
+    <div class="code" style="margin-top:24px;">пополнение от $1 · остаток не сгорает · uptime</div>
   </section>
+
 </main>
 
-<footer class="footer wrap">
-  <div class="foot-grid">
-    <div>
-      <div class="logo"><img src="logo.svg" class="logo-img" alt="Extance">EXTANCE<span class="ldot"></span></div>
-      <p class="muted" style="margin-top:10px; max-width:260px;">OpenAI-совместимый API к нейросетям. Демпинговые цены, крипто-оплата, никакого трения.</p>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo"><img src="logo.svg" class="logo-img" alt="EXTANCE">EXTANCE</a>
+        <p>OpenAI-совместимый API к нейросетям. Демпинговые цены, крипто-оплата, никакого трения.</p>
+      </div>
+      <div class="foot-col">
+        <b>Продукт</b>
+        <a href="#pricing">Цены</a>
+        <a href="#code">Интеграция</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <b>Доступ</b>
+        <a href="APP_URL/login">Кабинет</a>
+        <a href="APP_URL/register">Регистрация</a>
+        <a href="#">Статус</a>
+      </div>
     </div>
-    <div class="foot-links">
-      <b>Продукт</b>
-      <a href="#models">Цены</a>
-      <a href="#code">Документация</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <div class="foot-links">
-      <b>Поддержка</b>
-      <a href="APP_URL/login">Кабинет</a>
-      <a href="APP_URL/register">Регистрация</a>
+    <div class="foot-bottom">
+      <span>© 2026 EXTANCE</span>
+      <span>one key · every model</span>
+      <span>v1</span>
     </div>
   </div>
-  <div class="foot-bottom">© 2026 EXTANCE<span class="red">.</span> · оплата в крипте · uptime-фолбэк между провайдерами</div>
 </footer>
 
 <script src="app.js"></script>
